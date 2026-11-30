@@ -1,0 +1,17 @@
+IFRAMES PARA SHAREPOINT (elemento web "Insertar")
+Repositorio: github.com/BibliotecaUAI/buai-portada (rama main, GitHub Pages activo).
+
+1) PORTADA
+<iframe src="https://bibliotecauai.github.io/buai-portada/portada.html" width="100%" height="480" style="border:0;" scrolling="no" title="Portada Bibliotecas UAI"></iframe>
+
+2) CÓMO LEER ESTA PÁGINA
+<iframe src="https://bibliotecauai.github.io/buai-portada/guia.html" width="100%" height="320" style="border:0;" scrolling="no" title="Cómo leer esta página"></iframe>
+
+3) CITA CON PLUMA
+<iframe src="https://bibliotecauai.github.io/buai-portada/cita.html" width="100%" height="200" style="border:0;" scrolling="no" title="Cita Bibliotecas UAI"></iframe>
+
+ARCHIVOS PARA SUBIR A GITHUB (a la raíz de buai-portada; son archivos nuevos, no reemplazan ninguno)
+- portada.html
+- guia.html
+- cita.html
+El logo UAI va incluido dentro de portada.html; no hay que subir imágenes aparte.
