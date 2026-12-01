@@ -1,0 +1,17 @@
+IFRAMES PARA SHAREPOINT · PANEL EJECUTIVO (elemento web "Insertar", uno por sección, en este orden)
+Repositorio: github.com/BibliotecaUAI/buai-portada (raíz, rama main)
+
+1) Portada · Análisis de Datos y Gestión de Bibliotecas
+<iframe src="https://bibliotecauai.github.io/buai-portada/panel-portada.html" width="100%" height="460" style="border:0;" scrolling="no" title="Portada · Análisis de Datos y Gestión de Bibliotecas"></iframe>
+
+2) Cita · Bibliotecas UAI
+<iframe src="https://bibliotecauai.github.io/buai-portada/panel-cita.html" width="100%" height="120" style="border:0;" scrolling="no" title="Cita · Bibliotecas UAI"></iframe>
+
+3) Índice · Áreas de análisis
+<iframe src="https://bibliotecauai.github.io/buai-portada/panel-indice.html" width="100%" height="820" style="border:0;" scrolling="no" title="Índice · Áreas de análisis"></iframe>
+
+4) Cómo leer esta página
+<iframe src="https://bibliotecauai.github.io/buai-portada/panel-guia.html" width="100%" height="360" style="border:0;" scrolling="no" title="Cómo leer esta página"></iframe>
+
+ARCHIVOS PARA SUBIR A GITHUB: panel-portada.html, panel-cita.html, panel-indice.html, panel-guia.html (son nuevos, no reemplazan nada).
+No subir vista-previa.html ni este txt.
