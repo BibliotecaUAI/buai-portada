@@ -111,7 +111,24 @@ hr.sep{border:0;border-top:3px double var(--k);margin:34px max(16px,env(safe-are
  .pg .folio{left:20px;right:20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body>
+
+/* ajustes: líneas dobles delgadas */
+  .head{border-top:4px double #1D1E20;border-bottom:4px double #1D1E20}
+  .r1{border:2px solid transparent;border-radius:8px;
+      background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(115deg,#C7C2BA 0%,#C7C2BA 38%,#FFFFFF 50%,#C7C2BA 62%,#C7C2BA 100%) border-box;
+      background-size:100% 100%,300% 100%;animation:plata 9s ease-in-out infinite;box-shadow:0 10px 28px rgba(29,30,32,.07)}
+  @keyframes plata{0%,100%{background-position:0 0,100% 0}50%{background-position:0 0,0% 0}}
+  .r1-run span{font-weight:700}
+  .r1 .toc h4{font-weight:700}
+  .r1-main{min-height:500px}
+  .r1-sl .viz{height:380px}
+  .r1 .ribbon{width:30px;height:118px;display:flex;justify-content:center;padding-top:14px}
+  .r1 .ribbon b{writing-mode:vertical-rl;transform:rotate(180deg);color:#FFFFFF;font-weight:700;font-size:13px;letter-spacing:3px;height:64px;text-align:center}
+  @media (max-width:820px){.r1-page{height:620px}.r1-sl .viz{height:230px}}
+
+/* fuente elegida: IBM Plex */
+body,.head,.r1,.r1 button,.r1 input,.head b,.r1-sl h3,.r1-sl .big{font-family:"IBM Plex Sans",system-ui,sans-serif!important}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"></head><body>
 
 <section class="prop">
 <div class="head"><b>Áreas de Análisis</b><span>Elige un capítulo del índice para abrir su reporte</span></div>
@@ -120,7 +137,7 @@ hr.sep{border:0;border-top:3px double var(--k);margin:34px max(16px,env(safe-are
  <div class="r1-prog" id="r1prog"></div>
  <div class="r1-main">
   <nav class="toc" id="r1toc" aria-label="Índice de áreas"><h4>Índice</h4></nav>
-  <div class="r1-page" id="r1page"><span class="ribbon" id="r1rib"></span></div>
+  <div class="r1-page" id="r1page"><span class="ribbon" id="r1rib"><b>BUAI</b></span></div>
  </div>
  <div class="r1-foot">
   <button class="nav" id="r1prev">← Anterior</button>
@@ -158,7 +175,7 @@ var W='29,30,32';
         line(x,bx+dx+2,by+dy+bh*.18,bx+dx+bw-2,by+dy+bh*.18,.45*al,.8);line(x,bx+dx+2,by+dy+bh*.82,bx+dx+bw-2,by+dy+bh*.82,.45*al,.8)}
       if(typeof silverSheen==='function'){silverSheen(x,w,h,t);x._own=1}
       if(label){var la=Math.sin(Math.min(1,Math.max(0,(p<.62?(p-.18)/.44:(p-.62)/.38)))*Math.PI);
-        x.font='700 '+Math.round(s*.03)+'px "Open Sans",sans-serif';x.textAlign='center';x.fillStyle=A(.85*la);
+        x.font='700 '+Math.round(s*.03)+'px "IBM Plex Sans",sans-serif';x.textAlign='center';x.fillStyle=A(.85*la);
         x.fillText(label.toUpperCase(),cx,base-s*.7);x.textAlign='left'}
     },
     /* II · Investigación: mapa de neuronas con impulsos */
@@ -176,7 +193,7 @@ var W='29,30,32';
     syllabus:function(x,w,h,t){
       var s=Math.min(w*.78,h*.95),cx=w*.38,cy=h/2,pw=s*.62,ph=s*.82,px=cx-pw/2,py=cy-ph/2,rows=6,cyc=(t*.55)%(rows+3);
       x.fillStyle=A(.04);x.fillRect(px,py,pw,ph);x.strokeStyle=A(.5);x.lineWidth=1;x.strokeRect(px+.5,py+.5,pw,ph);
-      x.font='700 '+Math.round(s*.042)+'px "Open Sans",sans-serif';x.fillStyle=A(.8);x.fillText('SYLLABUS',px+pw*.08,py+ph*.1);
+      x.font='700 '+Math.round(s*.042)+'px "IBM Plex Sans",sans-serif';x.fillStyle=A(.8);x.fillText('SYLLABUS',px+pw*.08,py+ph*.1);
       line(x,px+pw*.08,py+ph*.14,px+pw*.92,py+ph*.14,.3,1);
       var done=0,dy=ph*.12,r=s*.026;
       for(var i=0;i<rows;i++){var y=py+ph*.24+i*dy,pr=Math.max(0,Math.min(1,cyc-i));if(pr<=0)continue;
@@ -187,8 +204,8 @@ var W='29,30,32';
       var pct=Math.round(done/rows*100),rx=px+pw+s*.2,ry=cy,rr=s*.13;
       x.strokeStyle=A(.15);x.lineWidth=s*.022;x.beginPath();x.arc(rx,ry,rr,0,7);x.stroke();
       x.strokeStyle=A(.9);x.beginPath();x.arc(rx,ry,rr,-Math.PI/2,-Math.PI/2+Math.PI*2*done/rows);x.stroke();
-      x.font='700 '+Math.round(s*.06)+'px "Open Sans",sans-serif';x.textAlign='center';x.fillStyle=A(.95);x.fillText(pct+'%',rx,ry+s*.02);
-      x.font='600 '+Math.round(s*.03)+'px "Open Sans",sans-serif';x.fillStyle=A(.6);x.fillText('COBERTURA',rx,ry+rr+s*.07);x.textAlign='left';
+      x.font='700 '+Math.round(s*.06)+'px "IBM Plex Sans",sans-serif';x.textAlign='center';x.fillStyle=A(.95);x.fillText(pct+'%',rx,ry+s*.02);
+      x.font='600 '+Math.round(s*.03)+'px "IBM Plex Sans",sans-serif';x.fillStyle=A(.6);x.fillText('COBERTURA',rx,ry+rr+s*.07);x.textAlign='left';
     },
     /* IV · Adquisiciones: libros nuevos que se suman a la colección */
     adq:function(x,w,h,t){
@@ -196,7 +213,7 @@ var W='29,30,32';
       line(x,bx-10,base,bx+bw+10,base,.35);
       for(var i=0;i<n;i++){var k=cyc-i;if(k<0)continue;var f=Math.min(1,k),ty=base-(i+1)*bh,y=ty-(1-f)*(1-f)*h*.6,off=((i*37)%13)-6;
         x.fillStyle=A(.1+.05*(i%3));x.fillRect(bx+off,y,bw-((i*17)%20),bh-2);x.strokeStyle=A(.4);x.lineWidth=.8;x.strokeRect(bx+off,y,bw-((i*17)%20),bh-2)}
-      var c=Math.min(n,Math.floor(cyc));x.font='600 10px "Open Sans",sans-serif';x.fillStyle=A(.55);x.fillText('+'+c,bx+bw+14,base-c*bh+6);
+      var c=Math.min(n,Math.floor(cyc));x.font='600 10px "IBM Plex Sans",sans-serif';x.fillStyle=A(.55);x.fillText('+'+c,bx+bw+14,base-c*bh+6);
     },
     /* V · Recursos electrónicos: un computador conectado a una red de libros, papers y revistas */
     erec:function(x,w,h,t){
@@ -218,14 +235,14 @@ var W='29,30,32';
     marbetes:function(x,w,h,t){
       var lh=Math.min(h*.7,w*.8),lw=lh*.6,lx=(w-lw)/2,ly=(h-lh)/2;x.strokeStyle=A(.55);x.lineWidth=1;x.strokeRect(lx,ly,lw,lh);line(x,lx,ly+lh*.2,lx+lw,ly+lh*.2,.25);
       var L=['QA','76.9','.D3','2026'],tot=L.join('').length,k=Math.floor((t*7)%(tot+16)),c=0;
-      x.font='600 '+Math.max(11,Math.min(16,lh*.13))+'px Consolas,"Courier New",monospace';x.textAlign='center';x.fillStyle=A(.85);
+      x.font='600 '+Math.max(11,Math.min(16,lh*.13))+'px "IBM Plex Mono",monospace';x.textAlign='center';x.fillStyle=A(.85);
       L.forEach(function(s,i){var vis=Math.max(0,Math.min(s.length,k-c));x.fillText(s.slice(0,vis),lx+lw/2,ly+lh*.36+i*lh*.17);c+=s.length});x.textAlign='left';
       if(k<tot&&Math.floor(t*3)%2===0){dot(x,lx+lw*.82,ly+lh*.1,1.8,.7)}
     },
     /* VII · MARC: registro bibliográfico leído campo a campo */
     marc:function(x,w,h,t){
       var R=[['LDR','00000nam a22'],['001','991234'],['020','$a 978…'],['100','1_ $a Autor'],['245','10 $a Título'],['650','_0 $a Materia']];
-      var y0=h*.14,dy=(h*.74)/R.length,sel=Math.floor(t*1.2)%R.length;x.font='600 11px Consolas,"Courier New",monospace';
+      var y0=h*.14,dy=(h*.74)/R.length,sel=Math.floor(t*1.2)%R.length;x.font='600 11px "IBM Plex Mono",monospace';
       R.forEach(function(r,i){var y=y0+i*dy+dy*.6;if(i===sel){x.fillStyle=A(.08);x.fillRect(w*.1,y-dy*.7,w*.8,dy*.9)}
         x.fillStyle=A(i===sel?.95:.4);x.fillText(r[0],w*.14,y);x.fillStyle=A(i===sel?.8:.25);x.fillText(r[1],w*.3,y)});
     },
@@ -243,23 +260,23 @@ var W='29,30,32';
         x.strokeStyle='rgba(200,200,200,.55)';x.lineWidth=1;
         [bh*.07,bh*.085,bh*.93,bh*.915].forEach(function(o){x.beginPath();x.moveTo(bx+bw*.14,by+o);x.lineTo(bx+bw*.86,by+o);x.stroke()});
         x.fillStyle='#fff';x.textAlign='center';
-        x.font='600 '+Math.round(bw*.36)+'px "Cormorant Garamond",Georgia,serif';x.fillText(M[i][0],bx+bw/2,by+bh*.2);
+        x.font='600 '+Math.round(bw*.36)+'px "IBM Plex Sans",sans-serif';x.fillText(M[i][0],bx+bw/2,by+bh*.2);
         x.save();x.translate(bx+bw/2,by+bh*.55);x.rotate(-Math.PI/2);
-        x.font='700 '+Math.max(6,Math.round(bw*.19))+'px "Open Sans","Segoe UI",sans-serif';
+        x.font='700 '+Math.max(6,Math.round(bw*.19))+'px "IBM Plex Sans",sans-serif';
         if('letterSpacing' in x)x.letterSpacing=Math.round(bw*.06)+'px';
         x.fillText(M[i][1],0,bw*.07);x.restore();if('letterSpacing' in x)x.letterSpacing='0px';
         var n=M[i][2]+(cyc>=i+.5?Math.floor((cyc-i-.5)/7)+1:0);
-        x.font='700 '+Math.round(bw*.3)+'px "Open Sans","Segoe UI",sans-serif';x.fillText(n,bx+bw/2,by+bh*.86);
+        x.font='700 '+Math.round(bw*.3)+'px "IBM Plex Sans",sans-serif';x.fillText(n,bx+bw/2,by+bh*.86);
         if(on){x.save();rr(bx,by,bw,bh,bw*.1);x.clip();var gx=bx-bw+p*bw*3,gl=x.createLinearGradient(gx,0,gx+bw*.8,0);
           gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.5,'rgba(255,255,255,.18)');gl.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gl;x.fillRect(bx,by,bw,bh);x.restore();
-          if(p>.5&&p<.9){var k=(p-.5)/.4;x.fillStyle='rgba(255,255,255,'+(1-k)+')';x.font='700 '+Math.round(bw*.24)+'px "Open Sans","Segoe UI",sans-serif';x.fillText('+1',bx+bw/2,by+bh*(.76-k*.06))}}
+          if(p>.5&&p<.9){var k=(p-.5)/.4;x.fillStyle='rgba(255,255,255,'+(1-k)+')';x.font='700 '+Math.round(bw*.24)+'px "IBM Plex Sans",sans-serif';x.fillText('+1',bx+bw/2,by+bh*(.76-k*.06))}}
         x.textAlign='left';x.restore();
       }
       function shelf(x0,base,len){var sg=x.createLinearGradient(0,base,0,base+7);sg.addColorStop(0,'#e4e4e6');sg.addColorStop(1,'#f6f6f7');
         x.fillStyle=sg;x.fillRect(x0,base,len,6);x.fillStyle='rgba(0,0,0,.10)';x.fillRect(x0,base+6,len,1.5)}
       /* nombre del módulo activo */
       var fa=Math.sin(Math.min(1,p/.15)*Math.PI/2)*(p>.85?(1-p)/.15:1),top=h*.18;
-      x.font='700 '+Math.max(10,Math.round(Math.min(w,h)*(narrow?.07:.045)))+'px "Open Sans","Segoe UI",sans-serif';x.textAlign='center';
+      x.font='700 '+Math.max(10,Math.round(Math.min(w,h)*(narrow?.07:.045)))+'px "IBM Plex Sans",sans-serif';x.textAlign='center';
       x.fillStyle='rgba(17,17,17,'+fa+')';x.fillText(M[act][0]+' · '+M[act][1],w/2,top-Math.min(w,h)*.05);x.textAlign='left';
       if(narrow){
         var bw=Math.min(w*.3,h*.7/4.4),bh=bw*4.4,gap=bw*.3,base=top+bh+bh*.08,cx=w/2-bw/2;
