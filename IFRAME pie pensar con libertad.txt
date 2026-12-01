@@ -1,0 +1,7 @@
+IFRAME PARA SHAREPOINT · PIE PENSAR CON LIBERTAD (elemento web "Insertar", al final de la página)
+Repositorio: github.com/BibliotecaUAI/buai-portada (raíz, rama main)
+
+<iframe src="https://bibliotecauai.github.io/buai-portada/pie-pensar-con-libertad.html" width="100%" height="152" style="border:0;" scrolling="no" title="Pensar con libertad · UAI acreditada"></iframe>
+
+ARCHIVO PARA SUBIR A GITHUB: pie-pensar-con-libertad.html (nuevo, no reemplaza nada).
+No subir este txt.
