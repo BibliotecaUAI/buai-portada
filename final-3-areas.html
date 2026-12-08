@@ -214,8 +214,13 @@ function cuadro(t){requestAnimationFrame(cuadro);var dt=Math.max(0,Math.min(50,t
 addEventListener('resize',pinta);pinta();requestAnimationFrame(cuadro);
 window.VIT=function(i){ir(i);ult=performance.now()+15000};
 })();
-/* la franja pide un área: se elige el libro y la página baja hasta aquí */
-(function(){function va(i){if(document.visibilityState==='hidden'||!(i>=0&&i<8))return;VIT(i);try{localStorage.removeItem('buai-area')}catch(e){}$('areas').scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})}
+/* la franja pide un área: se elige el libro y la página baja hasta aquí. SharePoint corta la bajada a medio camino (08-12-2026): si se detiene antes de llegar, se retoma; desde el tercer intento, sin animación */
+(function(){var turno=0;function baja(k){$('areas').scrollIntoView({behavior:quieto||k>1?'auto':'smooth',block:'start'})}
+function llega(){var yo=++turno,k=0,n=0,igual=0,antes=-1;baja(0);if(!('IntersectionObserver' in window))return;
+function mira(){if(yo!==turno||++n>16)return;var o=new IntersectionObserver(function(e){o.disconnect();if(yo!==turno)return;var r=e[0].intersectionRect,v=Math.round(r.top)+'|'+Math.round(r.height);
+if(v===antes){if(++igual>3)return;baja(++k)}else igual=0;antes=v;setTimeout(mira,250)});o.observe($('areas'))}setTimeout(mira,500)}
+['wheel','touchstart','pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){turno++},{passive:true})});
+function va(i){if(document.visibilityState==='hidden'||!(i>=0&&i<8))return;VIT(i);try{localStorage.removeItem('buai-area')}catch(e){}llega()}
 try{new BroadcastChannel('buai-areas').onmessage=function(e){va(+e.data)}}catch(e){}
 try{var g=(localStorage.getItem('buai-area')||'').split('|');if(g[1]&&Date.now()-g[1]<10000)va(+g[0])}catch(e){}})();
 </script></body></html>
