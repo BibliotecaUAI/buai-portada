@@ -214,13 +214,21 @@ function cuadro(t){requestAnimationFrame(cuadro);var dt=Math.max(0,Math.min(50,t
 addEventListener('resize',pinta);pinta();requestAnimationFrame(cuadro);
 window.VIT=function(i){ir(i);ult=performance.now()+15000};
 })();
-/* la franja pide un área: se elige el libro y la página baja hasta aquí. SharePoint corta la bajada a medio camino (08-12-2026): si se detiene antes de llegar, se retoma; desde el tercer intento, sin animación */
+/* qué parte de esta pieza se ve en la página: 25 tiras invisibles de 40 px (con una sola medida el navegador entrega datos atrasados) */
+var OJO=(function(){if(!('IntersectionObserver' in window))return null;var P=[],u=[],c=document.createElement('div'),i,t;for(i=0;i<=40;i++)u.push(i/40);c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;left:0;top:0;width:1px;height:100vh;overflow:hidden;visibility:hidden;pointer-events:none';
+var o=new IntersectionObserver(function(e){e.forEach(function(x){P[x.target.n]=x.intersectionRect})},{threshold:u});for(i=0;i<25;i++){t=document.createElement('div');t.style.height='40px';t.n=i;c.appendChild(t);o.observe(t)}document.body.appendChild(c);
+return function(){var a=1e6,b=0;P.forEach(function(r){if(r&&r.height>0){a=Math.min(a,r.top);b=Math.max(b,r.bottom)}});return{top:b?a:0,bottom:b,height:b?b-a:0}}})();
+/* la portada pide un área: aquí se elige el libro. La portada baja la página hasta su propio borde y esta pieza termina el último tramo (SharePoint corta la bajada normal del navegador, 08-12-2026) */
 (function(){var turno=0;function baja(k){$('areas').scrollIntoView({behavior:quieto||k>1?'auto':'smooth',block:'start'})}
-function llega(){var yo=++turno,k=0,n=0,igual=0,antes=-1;baja(0);if(!('IntersectionObserver' in window))return;
-function mira(){if(yo!==turno||++n>16)return;var o=new IntersectionObserver(function(e){o.disconnect();if(yo!==turno)return;var r=e[0].intersectionRect,v=Math.round(r.top)+'|'+Math.round(r.height);
-if(v===antes){if(++igual>3)return;baja(++k)}else igual=0;antes=v;setTimeout(mira,250)});o.observe($('areas'))}setTimeout(mira,500)}
+function ve(yo,fn){if(OJO)requestAnimationFrame(function(){setTimeout(function(){if(yo===turno)fn(OJO())},16)})}
+/* si la página se detuvo antes de llegar, la retoma */
+function cuida(yo,k){var n=0,igual=0,antes='';setTimeout(function mira(){if(yo!==turno||++n>16)return;ve(yo,function(r){var v=Math.round(r.top)+'|'+Math.round(r.height);if(v===antes){if(++igual>3)return;baja(++k)}else igual=0;antes=v;setTimeout(mira,250)})},k?150:500)}
+/* últimos 64 px: es el espacio que SharePoint deja entre las dos piezas */
+function termina(yo){ve(yo,function(r){var h=r.height,t0=performance.now(),m;if(r.top>1||h<2||h+64>innerHeight){baja(0);return cuida(yo,0)}
+m=document.createElement('i');m.style.cssText='position:absolute;left:0;width:1px;height:1px';document.body.appendChild(m);
+(function paso(){if(yo!==turno)return m.remove();var x=Math.min(1,(performance.now()-t0)/330);m.style.top=h-1+64*(1-Math.pow(1-x,3))+'px';m.scrollIntoView({behavior:'instant',block:'nearest',inline:'nearest'});if(x<1)requestAnimationFrame(paso);else{m.remove();baja(0);cuida(yo,1)}})()})}
 ['wheel','touchstart','pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){turno++},{passive:true})});
-function va(i){if(document.visibilityState==='hidden'||!(i>=0&&i<8))return;VIT(i);try{localStorage.removeItem('buai-area')}catch(e){}llega()}
-try{new BroadcastChannel('buai-areas').onmessage=function(e){va(+e.data)}}catch(e){}
+var ya=-1;function va(i){if(document.visibilityState==='hidden'||!(i>=0&&i<8))return;var sigue=ya===i;ya=-1;if(!sigue)VIT(i);try{localStorage.removeItem('buai-area')}catch(e){}var yo=++turno;if(sigue&&!quieto)termina(yo);else{baja(0);cuida(yo,0)}}
+try{new BroadcastChannel('buai-areas').onmessage=function(e){var d=e.data;if(d&&d.v>=0){if(document.visibilityState!=='hidden'){turno++;VIT(ya=d.v)}}else va(+d)}}catch(e){}
 try{var g=(localStorage.getItem('buai-area')||'').split('|');if(g[1]&&Date.now()-g[1]<10000)va(+g[0])}catch(e){}})();
 </script></body></html>

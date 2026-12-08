@@ -207,6 +207,7 @@ body{padding:18px}.lienzo{border:1px solid var(--g);border-radius:30px;overflow:
 @keyframes it{0%{stroke-dashoffset:0;opacity:1}3%{stroke-dashoffset:0;opacity:0}3.1%{stroke-dashoffset:1;opacity:1}17%,100%{stroke-dashoffset:0;opacity:1}}@keyframes ip{0%,21%,100%{opacity:1}3%,16%{opacity:0}}
 @keyframes ig{0%,25%,100%{transform:none}6%{transform:skewY(-9deg) scaleX(.9)}12%{transform:skewY(7deg)}18%{transform:skewY(-4deg) scaleX(.96)}}.quieta .len .red,.quieta .len .ic *{animation-play-state:paused!important}
 @media (min-width:1001px) and (max-width:1150px){.len{gap:14px}.len li{padding:28px 15px 30px}.len p{font-size:16px}.len h3{font-size:18.5px}}
+@media (min-width:1001px) and (max-width:1028px){.len h3{font-size:17.5px!important}.len p{font-size:15px!important}}@media (min-width:1151px) and (max-width:1199px){.len li{padding-left:20px;padding-right:20px}}
 /* sin bordes a los lados; las líneas de arriba y abajo siguen de lado a lado y solo se achica el contenido, en proporción */
 .sec,.cit{border-width:1px 0;border-radius:0}@media (min-width:1001px){.sec>.in{zoom:.78;width:78%;margin-left:auto;margin-right:auto}}
 @media (max-width:760px){.tit{margin-top:250px}.pan.abm .tit{opacity:0}.ops{display:grid;grid-template-columns:1fr 1fr;gap:9px 8px}.men .ops button{justify-content:center;height:38px;font-size:15px;padding:0 4px}.men .ops .ic{display:none}}
@@ -223,8 +224,22 @@ var $=function(i){return document.getElementById(i)},all=function(s,r){return []
 var quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function boton(b,ini,f){var o={alto:ini};function p(){b.classList.toggle('alto',o.alto);b.setAttribute('aria-pressed',o.alto)}b.onclick=function(){o.alto=!o.alto;p();if(f)f()};p();return o}
 
-/* aviso a la pieza «Áreas de análisis» */
-function AVISA(i){try{localStorage.setItem('buai-area',i+'|'+Date.now())}catch(e){}try{var c=new BroadcastChannel('buai-areas');c.postMessage(i);c.close()}catch(e){}}
+/* qué parte de esta pieza se ve en la página: 25 tiras invisibles de 40 px (con una sola medida el navegador entrega datos atrasados) */
+var OJO=(function(){if(!('IntersectionObserver' in window))return null;var P=[],u=[],c=document.createElement('div'),i,t;for(i=0;i<=40;i++)u.push(i/40);c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;left:0;top:0;width:1px;height:100vh;overflow:hidden;visibility:hidden;pointer-events:none';
+var o=new IntersectionObserver(function(e){e.forEach(function(x){P[x.target.n]=x.intersectionRect})},{threshold:u});for(i=0;i<25;i++){t=document.createElement('div');t.style.height='40px';t.n=i;c.appendChild(t);o.observe(t)}document.body.appendChild(c);
+return function(){var a=1e6,b=0;P.forEach(function(r){if(r&&r.height>0){a=Math.min(a,r.top);b=Math.max(b,r.bottom)}});return{top:b?a:0,bottom:b,height:b?b-a:0}}})();
+/* aviso a la pieza «Áreas de análisis» y bajada propia, cuadro a cuadro: SharePoint corta la bajada normal del navegador */
+var viaje=0;['wheel','touchstart','pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){viaje++},{passive:true,capture:true})});
+function AVISA(i){var yo=++viaje,listo=false;function dice(x){try{var c=new BroadcastChannel('buai-areas');c.postMessage(x);c.close()}catch(e){}}
+try{localStorage.setItem('buai-area',i+'|'+Date.now())}catch(e){}
+function entrega(){if(listo||yo!==viaje)return;listo=true;dice(i)}
+if(quieto||!OJO)return entrega();dice({v:i});
+var r=OJO(),H=innerHeight,arr=r.top,aba=r.bottom,L=arr<1?33:0,S=H-arr+L+64,T=Math.min(1150,500+S*.7),t0=performance.now(),va=0,m=document.createElement('i');
+/* L: los 33 px que SharePoint deja sobre la portada; 64: los que deja antes de Áreas */
+m.style.cssText='position:absolute;left:0;width:1px;height:1px';document.body.appendChild(m);setTimeout(function(){m.remove();entrega()},T+1500);visto=false;/* la figura descansa mientras baja */
+(function paso(){if(yo!==viaje||listo){visto=true;return m.remove()}var t=performance.now();va+=Math.min(34,t-t0);t0=t;var x=Math.min(1,va/T),s=S*(x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2),y=arr-L+s,fin=y>=H-1;
+if(y>=0){m.style.top=Math.min(y,H-1)+'px';m.scrollIntoView({behavior:'instant',block:'start',inline:'nearest'})}else if(aba+s<H){m.style.top=aba+s-1+'px';m.scrollIntoView({behavior:'instant',block:'nearest',inline:'nearest'})}
+if(fin){visto=true;m.remove();entrega()}else requestAnimationFrame(paso)})()}
 /* ===== portada: figura de puntos y lupa, los dashboards pasan en loop y la lupa sigue al mouse ===== */
 (function(){
 var pan=$('pan'),cv=$('cv'),x=cv.getContext('2d'),N=7200,W=0,H=0,cx=0,cy=0,esc=100,chico,CEL='#4B96C0',INK='#FFFFFF',R=Math.random,pts=[],act=0,ult=0,ant=0,reloj=0,gi=0,visto=true,cambio=-9999,sucio=true,P0=boton($('pp'),quieto,function(){sucio=true});
