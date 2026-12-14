@@ -1,0 +1,40 @@
+﻿PROMPT PARA COPILOT · PASAR UN INFORME A LA PLANTILLA BUAI
+
+CÓMO SE USA (WORD CON COPILOT)
+1. Descarga la plantilla de informe desde el SharePoint «Análisis y Reportes BUAI» y ábrela en Word.
+2. Abre Copilot dentro de Word.
+3. Copia el texto de abajo y pégalo en Copilot.
+4. Donde dice /mi informe, escribe «/» y elige tu informe. El archivo tiene que estar en OneDrive o SharePoint.
+5. Revisa el resultado antes de usarlo, sobre todo las cifras.
+6. Revisa a mano el encabezado y el pie de página (título, fecha, fuente y correo), porque Copilot puede no llegar a ellos.
+7. Pega los gráficos tú mismo en el recuadro que dice «Pegar aquí el gráfico».
+
+TEXTO PARA COPIAR
+
+------------------------------------------------------------
+Toma el contenido de /mi informe y pásalo a este documento, que es la plantilla de informes de Bibliotecas UAI. Reemplaza cada texto entre [corchetes] por el dato que corresponde del informe original y conserva el diseño, los colores, las tablas y los estilos de la plantilla.
+
+Reglas generales:
+- No cambies ningún dato. Cifras, fechas, nombres, porcentajes y fuentes quedan exactamente iguales al original.
+- No inventes nada. Si el original no trae un dato, deja el texto «Por confirmar» en ese lugar.
+- Escribe en español, con frases cortas y directas.
+- Usa el formato chileno: miles con punto (1.250), decimales con coma (4,5), porcentajes sin decimales (38%) y fechas dd-mm-aaaa.
+- No agregues colores, letras ni estilos nuevos.
+
+Sección por sección:
+1. Portada (bloque negro): completa el área, el título del informe, el subtítulo, la fecha de los datos («Datos al dd-mm-aaaa») y el destinatario («PARA», con nombre, cargo y unidad). En «DE» pon el autor del informe original, con su cargo.
+2. Franja de datos: período (mes y año), fuente de los datos (por ejemplo Power BI o Alma) y correo de contacto.
+3. Cuatro indicadores destacados: elige las 4 cifras más importantes del informe. En cada uno va el nombre del indicador, la cifra y una línea que diga qué incluye o con qué se compara. Si el informe tiene menos de 4 cifras, borra los recuadros que sobren.
+4. Resumen ejecutivo: 2 hallazgos con su cifra y 1 línea con lo que se recomienda o lo que sigue.
+5. Contenido: actualiza el índice con los títulos reales de las secciones.
+6. Secciones del informe: cada sección del original va con el estilo «Título 1» y la numeración 01, 02, 03... El texto va con el estilo «Normal». Para crear una sección nueva, copia el formato de la sección 01.
+7. Gráficos: el título de cada gráfico va con «Título 2» y, debajo, una línea con el estilo «Leyenda UAI» que diga qué mide y con qué criterio.
+8. Tablas: usa la tabla de la sección «Tabla resumen» como modelo, con encabezado negro, letra blanca y sin franjas de color. Debajo de cada tabla va la fuente y la fecha de los datos con el estilo «Leyenda UAI».
+9. Lectura: el hallazgo principal y la recomendación, cada uno en un párrafo con el estilo «Destacado UAI».
+10. Anexo · Fórmulas aplicadas: por cada indicador, completa la fórmula (numerador ÷ denominador), «Términos y fuente» (qué es cada término y de dónde sale el dato), «Por qué» (la norma, el documento o la lógica del cálculo) y un ejemplo con los números del informe. Si el original no explica una fórmula, escribe «Por confirmar» y no la deduzcas.
+
+Al final, fuera del informe, dame una lista con:
+- lo que no pude ubicar en la plantilla,
+- todo lo que quedó «Por confirmar»,
+- los gráficos que hay que pegar a mano.
+------------------------------------------------------------

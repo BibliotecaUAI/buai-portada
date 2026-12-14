@@ -1,0 +1,30 @@
+IFRAMES PARA SHAREPOINT · versión 2 (14-12-2026)
+Alturas medidas para pantalla Full HD (sección de ancho completo, 1204 px).
+
+== Página principal ==
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/portada.html" width="100%" height="1090" style="border:0;display:block" loading="lazy"></iframe>
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/areas.html" width="100%" height="845" style="border:0;display:block" loading="lazy"></iframe>
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/centro-n.html" width="100%" height="680" style="border:0;display:block" loading="lazy"></iframe>
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/pie.html" width="100%" height="130" style="border:0;display:block" loading="lazy"></iframe>
+
+== Página Fondo patrimonial Rosa Markmann ==
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/encabezado-rosa.html" width="100%" height="540" style="border:0;display:block" loading="lazy"></iframe>
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/rosa-markmann.html" width="100%" height="815" style="border:0;display:block" loading="lazy"></iframe>
+
+== Encabezado de cada dashboard (bordes rectos) ==
+Servicios Bibliotecas
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/encabezado.html?area=servicios" width="100%" height="395" style="border:0;" scrolling="no" title="Servicios Bibliotecas"></iframe>
+Investigación ADI
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/encabezado.html?area=adi" width="100%" height="395" style="border:0;" scrolling="no" title="Investigación ADI"></iframe>
+Bibliografía Syllabus
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/encabezado.html?area=syllabus" width="100%" height="395" style="border:0;" scrolling="no" title="Bibliografía Syllabus"></iframe>
+Adquisiciones
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/encabezado.html?area=adq" width="100%" height="395" style="border:0;" scrolling="no" title="Adquisiciones"></iframe>
+Recursos electrónicos
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/encabezado.html?area=erec" width="100%" height="395" style="border:0;" scrolling="no" title="Recursos electrónicos"></iframe>
+Creador de Marbetes
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/encabezado.html?area=marbetes" width="100%" height="315" style="border:0;" scrolling="no" title="Creador de Marbetes"></iframe>
+Registros MARC
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/encabezado.html?area=marc" width="100%" height="395" style="border:0;" scrolling="no" title="Registros MARC"></iframe>
+Power Apps · BUAI
+<iframe src="https://bibliotecauai.github.io/buai-portada/v2/piezas/encabezado.html?area=auto" width="100%" height="315" style="border:0;" scrolling="no" title="Power Apps · BUAI"></iframe>
